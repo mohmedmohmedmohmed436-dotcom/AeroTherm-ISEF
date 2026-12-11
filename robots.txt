@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://mohmedmohmedmohmed436-dotcom.github.io/AeroTherm-ISEF/sitemap.xml
