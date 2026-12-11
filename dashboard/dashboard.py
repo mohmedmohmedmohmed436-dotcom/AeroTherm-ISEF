@@ -13,7 +13,26 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 import pandas as pd                                             # noqa: E402
 import streamlit as st                                          # noqa: E402
+import pathlib
 
+try:
+    _index_path = pathlib.Path(st.__file__).parent / "static" / "index.html"
+    _html = _index_path.read_text(encoding="utf-8")
+    _gsc_tag = '<meta name="google-site-verification" content="GD7ovgmJ9W5MSIIiLiQtYGxoUk8wQ5l2UzeHlC0AgK0" />'
+    _seo_tags = (
+        f"{_gsc_tag}\n"
+        '<meta name="description" content="AeroTherm ISEF — Smart Bio-Inspired Thermal Management, Simulation & AI Prediction System for Aircraft Engines" />'
+    )
+    if "GD7ovgmJ9W5MSIIiLiQtYGxoUk8wQ5l2UzeHlC0AgK0" not in _html:
+        _html = _html.replace("<head>", f"<head>\n{_seo_tags}", 1)
+        _html = _html.replace(
+            "<title>Streamlit</title>",
+            "<title>AeroTherm ISEF — Aircraft Engine Thermal Management & AI</title>",
+            1,
+        )
+        _index_path.write_text(_html, encoding="utf-8")
+except Exception:
+    pass
 import config                                                   # noqa: E402
 import aerotherm_engine as eng                                  # noqa: E402
 from analysis import comparison as CMP                          # noqa: E402
