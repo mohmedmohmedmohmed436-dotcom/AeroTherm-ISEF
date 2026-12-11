@@ -1,0 +1,9 @@
+# AeroTherm - Python packages  (Python 3.9 or newer)
+pyserial>=3.5          # USB serial link to the Arduino
+numpy>=1.23
+pandas>=1.5
+matplotlib>=3.5
+scikit-learn>=1.1      # linear regression + decision tree
+joblib>=1.2            # saving the trained model
+streamlit>=1.37        # dashboard (live refresh needs st.fragment, added in 1.37)
+# optional: pytest      (the tests are plain unittest, so `python aerotherm.py test` needs nothing extra)
